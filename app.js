@@ -15,7 +15,7 @@
   ];
 
   const CHORD_PATTERN =
-    /\[([A-G](?:#|b)?(?:(?:maj|min|m|sus|add|dim|aug|mMaj|maj|min)?\d*(?:sus\d*)?)(?:\/[A-G](?:#|b)?)?)\]/g;
+    /\[([A-G](?:#|b)?(?:(?:maj|min|m|sus|add|-?dim|-?aug|mMaj)?\d*(?:sus\d*)?)(?:\/[A-G](?:#|b)?)?)\]/g;
 
   const NOTES = [
     'C', 'C#', 'D', 'D#', 'E', 'F',
@@ -185,9 +185,19 @@
     }
 
     if (matches[0].index > 0) {
-      row.append(
-        document.createTextNode(line.slice(0, matches[0].index))
-      );
+      const unit = document.createElement('span');
+      unit.className = 'lyric-unit';
+
+      const chordLabel = document.createElement('span');
+      chordLabel.className = 'chord-label';
+      chordLabel.textContent = '\u00a0';
+
+      const lyricText = document.createElement('span');
+      lyricText.className = 'lyric-text';
+      lyricText.textContent = line.slice(0, matches[0].index);
+
+      unit.append(chordLabel, lyricText);
+      row.append(unit);
     }
 
     matches.forEach((match, index) => {
