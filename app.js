@@ -75,6 +75,7 @@
   let songs = [];
   let activeCategory = 'All';
   let currentSong = null;
+  let savedHomeScrollY = 0;
   let transposeSteps = 0;
   let lyricFontSize = readFontSize();
   let autoScrollTimer = null;
@@ -349,6 +350,7 @@
       button.addEventListener('click', () => {
         activeCategory = category;
         favouritesOnly = false;
+        savedHomeScrollY = 0;
 
         setActiveMenu('all-hymns');
         updateCatalogTitle();
@@ -486,9 +488,11 @@
 
     renderSongGrid();
 
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: savedHomeScrollY,
+        behavior: 'instant'
+      });
     });
   }
 
@@ -500,6 +504,10 @@
     if (!song) {
       showHome();
       return;
+    }
+
+    if (!els.home.hidden) {
+      savedHomeScrollY = window.scrollY;
     }
 
     stopAutoScroll();
@@ -679,6 +687,7 @@
       if (action === 'favourites') {
         favouritesOnly = true;
         activeCategory = 'All';
+        savedHomeScrollY = 0;
 
         els.search.value = '';
 
@@ -690,6 +699,7 @@
       if (action === 'all-hymns') {
         favouritesOnly = false;
         activeCategory = 'All';
+        savedHomeScrollY = 0;
 
         els.search.value = '';
 
