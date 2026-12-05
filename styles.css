@@ -1080,3 +1080,25 @@ body.dark-mode .about-detail a {
     animation: none !important;
   }
 }
+/* Native App Feel */
+html, body {
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Search box වල පමණක් type/select කිරීමට ඉඩ දීම */
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Mobile වලදී ⌘ K badge එක සැඟවීම */
+@media (max-width: 600px) {
+  .search-wrap kbd {
+    display: none;
+  }
+}
